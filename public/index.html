@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TracePulse — High-Throughput Log Streaming & Observability Mesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">TracePulse</h1>
+        <div class="brand-sub"><span class="dot"></span> Real-Time Log Tail (tail -f)</div>
+      </div>
+    </div>
+
+    <!-- Live Anomaly Banner (Dynamic) -->
+    <div id="anomalyBanner" class="anomaly-banner" style="display: none;">
+      🚨 <strong>High Error Burst Rate:</strong> Anomaly detected across microservices!
+    </div>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <button id="btnTrafficBurst" class="btn-action btn-burst">⚡ Inject Traffic Burst</button>
+      <button id="btnErrorSpike" class="btn-action btn-danger">🔥 Trigger Error Spike</button>
+      <button id="btnClearLogs" class="btn-icon" title="Clear Buffer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Filter & Search Toolbar -->
+  <div class="toolbar">
+    <div class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Filter logs (e.g. timeout, postgres, 400)..." />
+    </div>
+
+    <div class="level-pills">
+      <button class="level-pill active" data-level="ALL">ALL</button>
+      <button class="level-pill" data-level="INFO">INFO</button>
+      <button class="level-pill" data-level="WARN">WARN</button>
+      <button class="level-pill" data-level="ERROR">ERROR</button>
+    </div>
+
+    <div class="stream-stats">
+      <span id="logCount">0 Entries</span>
+      <span class="dot-sep">&bull;</span>
+      <label class="autoscroll-toggle">
+        <input type="checkbox" id="autoscrollCheck" checked />
+        <span>Auto-scroll</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Terminal Log Viewport -->
+  <main class="log-viewport" id="logViewport">
+    <div class="log-lines-container" id="logContainer"></div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

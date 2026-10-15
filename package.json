@@ -1,0 +1,28 @@
+{
+  "name": "tracepulse",
+  "version": "1.0.0",
+  "description": "High-throughput real-time log streaming, regex filter, and anomaly detection dashboard.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "logging",
+    "log-streaming",
+    "observability",
+    "anomaly-detection",
+    "websockets",
+    "socket-io",
+    "datadog-lite",
+    "dashboard"
+  ],
+  "author": "Sahil Chauhan (Sahil Rajput) <sahilrajput6244@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
